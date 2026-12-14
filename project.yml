@@ -1,0 +1,25 @@
+name: CuaSoNoi
+options:
+  bundleIdPrefix: com.ngominhtiendev1
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    PRODUCT_BUNDLE_IDENTIFIER: com.ngominhtiendev1.cuasonoi
+    INFOPLIST_KEY_CFBundleDisplayName: "Cửa Sổ Nổi"
+    INFOPLIST_KEY_UILaunchScreen_Generation: true
+    GENERATE_INFOPLIST_FILE: true
+targets:
+  CuaSoNoi:
+    type: application
+    platform: iOS
+    sources:
+      - path: CuaSoNoi
+    settings:
+      base:
+        PRODUCT_NAME: "CuaSoNoi"
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        INFOPLIST_KEY_UIUserInterfaceStyle: "Automatic"
