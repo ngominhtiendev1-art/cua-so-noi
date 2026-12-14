@@ -1,28 +1,18 @@
-# Cửa Sổ Nổi (iOS)
+# Cửa Sổ Nổi — bản làm lại
 
-Ứng dụng SwiftUI mô phỏng không gian nhiều cửa sổ bên trong ứng dụng iOS.
+Ứng dụng SwiftUI tạo không gian nhiều cửa sổ **bên trong ứng dụng**.
 
-## Tính năng hiện có
-- Thêm nhiều cửa sổ mẫu.
-- Kéo thanh tiêu đề để di chuyển cửa sổ trong khu vực làm việc.
-- Thu nhỏ và đóng cửa sổ.
-- Dock mở Safari, Ảnh (nếu iOS hỗ trợ URL scheme) và Cài đặt.
+## Tính năng
+- Thêm cửa sổ mẫu: Ghi chú, Trình phát, Công cụ, Thông tin.
+- Kéo thanh tiêu đề để di chuyển cửa sổ.
+- Thu nhỏ hoặc đóng cửa sổ.
+- Dock mở Safari, Ảnh và Cài đặt.
 
-## Giới hạn quan trọng của iOS
-Ứng dụng bên thứ ba không được phép hiển thị cửa sổ nổi toàn hệ thống đè lên ứng dụng khác như Stage Manager. Các cửa sổ trong bản này chỉ hoạt động bên trong ứng dụng Cửa Sổ Nổi. Dock chỉ yêu cầu iOS mở ứng dụng/đường dẫn tương ứng.
+## Giới hạn iOS
+iOS không cho ứng dụng thông thường tạo cửa sổ nổi toàn hệ thống đè lên game hoặc ứng dụng khác. Các cửa sổ ở bản này chỉ hoạt động bên trong ứng dụng Cửa Sổ Nổi.
 
-## Build bằng GitHub Actions
-1. Mở tab **Actions** của repository.
-2. Chọn workflow **Build iOS app**.
-3. Nhấn **Run workflow** trên nhánh `main`.
-4. Khi chạy xong, tải artifact **CuaSoNoi-unsigned-IPA**.
+## Build
+Nhánh làm lại: `rebuild-clean`.
+GitHub Actions sẽ tạo artifact `CuaSoNoi-unsigned-IPA` khi build thành công.
 
-Workflow tạo IPA **chưa ký (unsigned)** để kiểm tra cấu trúc/build. IPA này chưa thể cài trực tiếp lên iPhone. Muốn cài đặt cần ký bằng chứng chỉ và provisioning profile hợp lệ; GitHub Actions không tự tạo chữ ký Apple Developer cho tài khoản miễn phí.
-
-## Build local
-Cần macOS, Xcode và XcodeGen:
-```sh
-brew install xcodegen
-xcodegen generate
-xcodebuild -project CuaSoNoi.xcodeproj -scheme CuaSoNoi -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO build
-```
+**Lưu ý:** IPA tạo ra chưa được ký. Chưa thể cài trực tiếp lên iPhone cho đến khi được ký bằng phương thức phù hợp.
