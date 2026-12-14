@@ -16,7 +16,7 @@ targets:
     type: application
     platform: iOS
     sources:
-      - path: CuaSoNoi
+      - path: ExitLag
     settings:
       base:
         PRODUCT_NAME: "ExitLag"
