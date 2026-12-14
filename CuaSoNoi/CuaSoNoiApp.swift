@@ -1,10 +1,10 @@
 import SwiftUI
 
 @main
-struct CuaSoNoiApp: App {
+struct ExitLagApp: App {
     var body: some Scene {
         WindowGroup {
-            WorkspaceView()
+            ExitLagDashboard()
                 .preferredColorScheme(.dark)
         }
     }
