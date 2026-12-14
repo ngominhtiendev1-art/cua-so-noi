@@ -1,44 +1,60 @@
-name: Build iOS app
+name: Build Cua So Noi IPA
 
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches:
+      - rebuild-clean
+
+concurrency:
+  group: cua-so-noi-rebuild-clean
+  cancel-in-progress: false
 
 jobs:
   build:
+    name: Build unsigned iOS IPA
     runs-on: macos-15
+    timeout-minutes: 30
     steps:
-      - name: Checkout
+      - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Select Xcode
-        run: sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer || true
+      - name: Show Xcode version
+        run: |
+          xcodebuild -version
+          xcode-select -p
 
       - name: Install XcodeGen
-        run: brew install xcodegen
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen --version
 
       - name: Generate Xcode project
         run: xcodegen generate
 
-      - name: Build unsigned iOS app
+      - name: Build for iPhone
         run: |
+          set -o pipefail
           xcodebuild \
             -project CuaSoNoi.xcodeproj \
             -scheme CuaSoNoi \
             -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
-            -derivedDataPath build \
+            -derivedDataPath "$RUNNER_TEMP/CuaSoNoiBuild" \
             CODE_SIGNING_ALLOWED=NO \
             build
 
-      - name: Package unsigned IPA
+      - name: Package IPA
         run: |
+          APP_PATH="$RUNNER_TEMP/CuaSoNoiBuild/Build/Products/Release-iphoneos/CuaSoNoi.app"
+          test -d "$APP_PATH"
           mkdir -p Payload
-          cp -R build/Build/Products/Release-iphoneos/CuaSoNoi.app Payload/
-          /usr/bin/zip -r CuaSoNoi-unsigned.ipa Payload
-          rm -rf Payload
+          cp -R "$APP_PATH" Payload/CuaSoNoi.app
+          /usr/bin/zip -qry CuaSoNoi-unsigned.ipa Payload
+          test -s CuaSoNoi-unsigned.ipa
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
