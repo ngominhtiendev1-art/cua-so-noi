@@ -9,8 +9,7 @@ settings:
     TARGETED_DEVICE_FAMILY: "1"
     PRODUCT_BUNDLE_IDENTIFIER: com.ngominhtiendev1.cuasonoi
     INFOPLIST_KEY_CFBundleDisplayName: "Cửa Sổ Nổi"
-    INFOPLIST_KEY_UILaunchScreen_Generation: true
-    GENERATE_INFOPLIST_FILE: true
+    GENERATE_INFOPLIST_FILE: YES
 targets:
   CuaSoNoi:
     type: application
@@ -19,7 +18,6 @@ targets:
       - path: CuaSoNoi
     settings:
       base:
-        PRODUCT_NAME: "CuaSoNoi"
-        CODE_SIGNING_ALLOWED: "NO"
-        CODE_SIGNING_REQUIRED: "NO"
-        INFOPLIST_KEY_UIUserInterfaceStyle: "Automatic"
+        PRODUCT_NAME: CuaSoNoi
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
