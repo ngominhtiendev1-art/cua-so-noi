@@ -1,4 +1,4 @@
-name: CuaSoNoi
+name: ExitLag
 options:
   bundleIdPrefix: com.ngominhtiendev1
   deploymentTarget:
@@ -7,19 +7,19 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     TARGETED_DEVICE_FAMILY: "1"
-    PRODUCT_BUNDLE_IDENTIFIER: com.ngominhtiendev1.cuasonoi
-    INFOPLIST_KEY_CFBundleDisplayName: "Cửa Sổ Nổi"
+    PRODUCT_BUNDLE_IDENTIFIER: com.ngominhtiendev1.exitlag
+    INFOPLIST_KEY_CFBundleDisplayName: "EXIT LAG"
     INFOPLIST_KEY_UILaunchScreen_Generation: true
     GENERATE_INFOPLIST_FILE: true
 targets:
-  CuaSoNoi:
+  ExitLag:
     type: application
     platform: iOS
     sources:
       - path: CuaSoNoi
     settings:
       base:
-        PRODUCT_NAME: "CuaSoNoi"
+        PRODUCT_NAME: "ExitLag"
         CODE_SIGNING_ALLOWED: "NO"
         CODE_SIGNING_REQUIRED: "NO"
-        INFOPLIST_KEY_UIUserInterfaceStyle: "Automatic"
+        INFOPLIST_KEY_UIUserInterfaceStyle: "Dark"
